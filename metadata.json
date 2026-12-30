@@ -1,0 +1,6 @@
+{
+  "name": "Shifa Azam & Aftabul Haque — Royal Wedding Invitation",
+  "description": "Royal Islamic digital wedding invitation for Shifa Azam & Aftabul Haque celebrating Haldi, Nikkah on The Ganges Cruise, and Walima Sufi Night in Kolkata (8–10 January 2027).",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

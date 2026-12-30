@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script>
+      window.addEventListener(
+        'error',
+        function (event) {
+          if (event && typeof event.filename === 'string' && event.filename.indexOf('chrome-extension://') === 0) {
+            event.preventDefault();
+            event.stopImmediatePropagation();
+          }
+        },
+        true
+      );
+    </script>
+    <title>Shifa Azam &amp; Aftabul Haque — Royal Wedding Invitation</title>
+    <meta
+      name="description"
+      content="Royal Islamic digital wedding invitation for Shifa Azam &amp; Aftabul Haque — Haldi, Nikkah on The Ganges Cruise, and Walima Sufi Night in Kolkata, 8–10 January 2027."
+    />
+    <meta property="og:title" content="Shifa Azam &amp; Aftabul Haque — Royal Wedding Invitation" />
+    <meta
+      property="og:description"
+      content="Join Mr. &amp; Mrs. Md. Aman Azam in celebrating the wedding of Shifa Azam &amp; Aftabul Haque in Kolkata, 8–10 January 2027."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cinzel+Decorative:wght@400;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Great+Vibes&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body class="bg-[#FAF8F4] text-[#221E1A] antialiased selection:bg-[#C6A259]/25 selection:text-[#221E1A]">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
+

@@ -1,0 +1,220 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Cormorant Garamond", Georgia, serif;
+  --font-monogram: "Cinzel Decorative", "Cormorant Garamond", Georgia, serif;
+  --font-script: "Great Vibes", cursive;
+  --font-arabic: "Amiri", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+
+  --color-pearl: #FAF8F4;
+  --color-ivory: #F4EFE6;
+  --color-parchment: #EAE2D3;
+  --color-gold-light: #E2CA93;
+  --color-gold: #B89246;
+  --color-gold-deep: #8C6A29;
+  --color-ink: #221E1A;
+  --color-ink-muted: #5C5348;
+  --color-maroon-deep: #2B0A13;
+  --color-maroon-velvet: #42111E;
+  --color-obsidian: #120E0F;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: #FAF8F4;
+    color: #221E1A;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-serif);
+    text-wrap: balance;
+  }
+}
+
+/* Tactile pearl-ivory cotton stationery paper grain */
+.paper-texture {
+  background-color: #FAF8F4;
+  background-image:
+    radial-gradient(circle at 18% 12%, rgba(255, 255, 255, 0.85) 0%, transparent 48%),
+    radial-gradient(circle at 82% 88%, rgba(226, 202, 147, 0.14) 0%, transparent 52%),
+    repeating-linear-gradient(
+      0deg,
+      rgba(184, 146, 70, 0.018) 0px,
+      rgba(184, 146, 70, 0.018) 1px,
+      transparent 1px,
+      transparent 4px
+    );
+}
+
+/* Metallic champagne-gold foil text sheen (generous padding prevents cursive ascender clipping) */
+.gold-foil-text {
+  display: inline-block;
+  padding: 0.24em 0.18em 0.16em 0.14em;
+  margin: -0.18em -0.14em -0.12em -0.1em;
+  background: linear-gradient(
+    115deg,
+    #7D5C1E 0%,
+    #C6A04F 24%,
+    #E6CF96 45%,
+    #A98234 68%,
+    #735219 100%
+  );
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: foil-shimmer 9s ease-in-out infinite;
+}
+
+.gold-foil-text-light {
+  display: inline-block;
+  padding: 0.24em 0.18em 0.16em 0.14em;
+  margin: -0.18em -0.14em -0.12em -0.1em;
+  background: linear-gradient(
+    115deg,
+    #D6B773 0%,
+    #F3E2B6 30%,
+    #DFC07C 55%,
+    #F6E8C4 78%,
+    #C5A054 100%
+  );
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: foil-shimmer 10s ease-in-out infinite;
+}
+
+@keyframes foil-shimmer {
+  0%, 100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+/* Subtle embossed stationery shadow */
+.stationery-card {
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.9) inset,
+    0 20px 50px -24px rgba(58, 43, 20, 0.18),
+    0 2px 10px -4px rgba(58, 43, 20, 0.07);
+}
+
+.stationery-card-dark {
+  box-shadow:
+    0 1px 0 rgba(226, 202, 147, 0.16) inset,
+    0 28px 60px -24px rgba(0, 0, 0, 0.65);
+}
+
+/* Eye-catching diagonal metallic gold sheen sweep */
+.foil-sheen {
+  position: relative;
+  overflow: hidden;
+}
+
+.foil-sheen::after {
+  content: "";
+  position: absolute;
+  inset: -40% -80%;
+  background: linear-gradient(
+    115deg,
+    transparent 38%,
+    rgba(255, 245, 214, 0.34) 48%,
+    rgba(226, 198, 134, 0.16) 52%,
+    transparent 62%
+  );
+  transform: translateX(-60%) rotate(8deg);
+  animation: sheen-glide 7.5s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+  pointer-events: none;
+}
+
+@keyframes sheen-glide {
+  0%, 55% {
+    transform: translateX(-65%) rotate(8deg);
+    opacity: 0;
+  }
+  65% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(65%) rotate(8deg);
+    opacity: 0;
+  }
+}
+
+/* Gentle floating aura for Mughal crest & botanical corners */
+@keyframes royal-float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-7px);
+  }
+}
+
+.animate-royal-float {
+  animation: royal-float 6s ease-in-out infinite;
+}
+
+/* Subtle candlelight warmth glow for Walima Sufi section */
+@keyframes candle-glow {
+  0%, 100% {
+    opacity: 0.35;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.65;
+    transform: scale(1.06);
+  }
+}
+
+.animate-candle-glow {
+  animation: candle-glow 4.8s ease-in-out infinite;
+}
+
+/* Animated equalizer bars for playing Wedding Nasheed */
+@keyframes eq-bar {
+  0%, 100% {
+    transform: scaleY(0.35);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+.animate-eq-1 {
+  animation: eq-bar 0.75s ease-in-out infinite;
+}
+.animate-eq-2 {
+  animation: eq-bar 0.55s ease-in-out 0.15s infinite;
+}
+.animate-eq-3 {
+  animation: eq-bar 0.85s ease-in-out 0.3s infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gold-foil-text,
+  .gold-foil-text-light,
+  .foil-sheen::after,
+  .animate-royal-float,
+  .animate-candle-glow,
+  .animate-eq-1,
+  .animate-eq-2,
+  .animate-eq-3 {
+    animation: none;
+  }
+}
+
+@media print {
+  header,
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #ffffff !important;
+  }
+}
